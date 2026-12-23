@@ -159,13 +159,11 @@ public sealed class InsertedQueryTests(Neo4jFixture neo4j)
                 ),
             records.Select(r => (r["position"].As<long?>(), r["items"].As<long>()))
         );
-        Assert.All(
-            records,
-            r =>
-                Assert.Equal(
-                    [GraphLabels.List, GraphLabels.Node],
-                    r["labels"].As<List<string>>().Order(StringComparer.Ordinal)
-                )
+        Assert.All(records, r =>
+            Assert.Equal(
+                [GraphLabels.List, GraphLabels.Node],
+                r["labels"].As<List<string>>().Order(StringComparer.Ordinal)
+            )
         );
     }
 
